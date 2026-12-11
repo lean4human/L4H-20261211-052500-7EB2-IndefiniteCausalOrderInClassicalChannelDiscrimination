@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite ensemble of classical channels, with a prior on its labels and a finite positive number $k$ of uses, for which a classical general tester attains a strictly higher probability of guessing the label correctly than every causally ordered adaptive strategy using the same $k$ slots? A single label is drawn from the prior, and every slot receives an independent use of the channel with that label.",
+      "id": "finite-experiment",
+      "lean_fragment": "  ∃ (a b m k : ℕ), 0 < a ∧ 0 < b ∧ 0 < m ∧ 0 < k ∧\n    ∃ (prior : Fin m → ℝ) (channels : Fin m → Fin a → Fin b → ℝ)\n      (tester : Fin m → (Fin k → Fin a) → (Fin k → Fin b) → ℝ) (bound : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabets $X,Y$ and label set $I$ are arbitrary finite nonempty sets. The prior satisfies $p_i\\ge 0$ and $\\sum_{i\\in I}p_i=1$. Each channel is stochastic, so $C_i(y\\mid x)\\ge 0$ and $\\sum_{y\\in Y}C_i(y\\mid x)=1$ for each $i,x$.",
+      "id": "stochastic-kernel",
+      "lean_fragment": "  let isChannel := fun (a b : ℕ) (channel : Fin a → Fin b → ℝ) =>\n    (∀ x y, 0 ≤ channel x y) ∧ (∀ x, Finset.univ.sum (channel x) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabets $X,Y$ and label set $I$ are arbitrary finite nonempty sets. The prior satisfies $p_i\\ge 0$ and $\\sum_{i\\in I}p_i=1$. Each channel is stochastic, so $C_i(y\\mid x)\\ge 0$ and $\\sum_{y\\in Y}C_i(y\\mid x)=1$ for each $i,x$.",
+      "id": "prior-and-ensemble",
+      "lean_fragment": "      (∀ i, 0 ≤ prior i) ∧ Finset.univ.sum prior = 1 ∧\n      (∀ i, isChannel a b (channels i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical general tester consists of nonnegative real entries $T_j(x,y)$ for every $j\\in I$, $x\\in X^k$ and $y\\in Y^k$, with normalization",
+      "id": "tester-positivity",
+      "lean_fragment": "      (∀ j x y, 0 ≤ tester j x y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical general tester consists of nonnegative real entries $T_j(x,y)$ for every $j\\in I$, $x\\in X^k$ and $y\\in Y^k$, with normalization\n$$\n\\sum_{j\\in I}\\sum_{x\\in X^k}\\sum_{y\\in Y^k}\nT_j(x,y)\\prod_{t=1}^{k}D_t(y_t\\mid x_t)=1\n$$\nfor every tuple of stochastic channels $(D_1,\\ldots,D_k)$ from $X$ to $Y$. This is the classical diagonal form of the general tester normalization in Section Three. The success probability uses the same channel in every slot.",
+      "id": "product-normalization",
+      "lean_fragment": "      (∀ localChannels : Fin k → Fin a → Fin b → ℝ,\n        (∀ t, isChannel a b (localChannels t)) →\n        (Finset.univ.sum fun j =>\n          Finset.univ.sum fun x =>\n            Finset.univ.sum fun y =>\n              tester j x y * (Finset.univ.prod fun t => localChannels t (x t) (y t))) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X$ and $Y$ be the common input and output alphabets and $I$ the label set. For a prior $p=(p_i)_{i\\in I}$ and channels $C_i(y\\mid x)$, the tester's average success is\n$$\nP_{\\mathrm{gen}}(T)=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}\\sum_{y\\in Y^k}\nT_i(x,y)\\prod_{t=1}^{k}C_i(y_t\\mid x_t).\n$$",
+      "id": "general-success",
+      "lean_fragment": "      bound < (Finset.univ.sum fun i =>\n        prior i * (Finset.univ.sum fun x =>\n          Finset.univ.sum fun y =>\n            tester i x y * (Finset.univ.prod fun t => channels i (x t) (y t))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic ordered strategy specifies an input rule $q_t\\colon Y^{t-1}\\to X$ for each $t$ and a guess rule $g\\colon Y^k\\to I$. Write $y_{<t}=(y_1,\\ldots,y_{t-1})$ for the outputs seen before use $t$. Its average success is",
+      "id": "ordered-tree",
+      "lean_fragment": "      (∀ (query : (t : Fin k) → (Fin t.val → Fin b) → Fin a)\n        (guess : (Fin k → Fin b) → Fin m),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic ordered strategy specifies an input rule $q_t\\colon Y^{t-1}\\to X$ for each $t$ and a guess rule $g\\colon Y^k\\to I$. Write $y_{<t}=(y_1,\\ldots,y_{t-1})$ for the outputs seen before use $t$. Its average success is\n$$\nP_{\\mathrm{ord}}(q,g)=\\sum_{i\\in I}p_i\\sum_{y\\in Y^k}\n\\mathbf{1}_{\\{g(y)=i\\}}\\prod_{t=1}^{k}C_i(y_t\\mid q_t(y_{<t})).\n$$",
+      "id": "ordered-success",
+      "lean_fragment": "      (∀ (query : (t : Fin k) → (Fin t.val → Fin b) → Fin a)\n        (guess : (Fin k → Fin b) → Fin m),\n        (Finset.univ.sum fun i =>\n          prior i * (Finset.univ.sum fun y =>\n            if guess y = i then\n              Finset.univ.prod fun t =>\n                channels i (query t (fun s => y ⟨s.val, Nat.lt_trans s.isLt t.isLt⟩)) (y t)\n            else 0)) ≤ bound) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, do some such ensemble and tester admit a real threshold $c$ with $P_{\\mathrm{ord}}(q,g)\\le c<P_{\\mathrm{gen}}(T)$ for every pair $(q,g)$?",
+      "id": "strict-advantage",
+      "lean_fragment": "      (∀ (query : (t : Fin k) → (Fin t.val → Fin b) → Fin a)\n        (guess : (Fin k → Fin b) → Fin m),\n        (Finset.univ.sum fun i =>\n          prior i * (Finset.univ.sum fun y =>\n            if guess y = i then\n              Finset.univ.prod fun t =>\n                channels i (query t (fun s => y ⟨s.val, Nat.lt_trans s.isLt t.isLt⟩)) (y t)\n            else 0)) ≤ bound) ∧\n      bound < (Finset.univ.sum fun i =>\n        prior i * (Finset.univ.sum fun x =>\n          Finset.univ.sum fun y =>\n            tester i x y * (Finset.univ.prod fun t => channels i (x t) (y t))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5824f4223f060e901faf1a4f4bc1d0a09748b624",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the question as existence of a finite ensemble for which a classical general tester achieves a higher average success than every ordered strategy using the same number of calls.",
+      "credit": "Jessica Bavaresco, Mio Murao, and Marco Túlio Quintino posed this question in the third arXiv version. They cite work by Ämin Baumeler and Stefan Wolf and by Mateus Araújo, Adrien Feix, Miguel Navascués, and Časlav Brukner for the classical process background.",
+      "motivation": "The authors ask whether indefinite causal order can improve minimum-error discrimination of classical channels when the ordered strategy may already adapt each input to all previous outputs.",
+      "statement": "Does there exist a finite ensemble of classical channels, with a prior on its labels and a finite positive number $k$ of uses, for which a classical general tester attains a strictly higher probability of guessing the label correctly than every causally ordered adaptive strategy using the same $k$ slots? A single label is drawn from the prior, and every slot receives an independent use of the channel with that label.\n\nLet $X$ and $Y$ be the common input and output alphabets and $I$ the label set. For a prior $p=(p_i)_{i\\in I}$ and channels $C_i(y\\mid x)$, the tester's average success is\n$$\nP_{\\mathrm{gen}}(T)=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}\\sum_{y\\in Y^k}\nT_i(x,y)\\prod_{t=1}^{k}C_i(y_t\\mid x_t).\n$$\nA deterministic ordered strategy specifies an input rule $q_t\\colon Y^{t-1}\\to X$ for each $t$ and a guess rule $g\\colon Y^k\\to I$. Write $y_{<t}=(y_1,\\ldots,y_{t-1})$ for the outputs seen before use $t$. Its average success is\n$$\nP_{\\mathrm{ord}}(q,g)=\\sum_{i\\in I}p_i\\sum_{y\\in Y^k}\n\\mathbf{1}_{\\{g(y)=i\\}}\\prod_{t=1}^{k}C_i(y_t\\mid q_t(y_{<t})).\n$$\nEquivalently, do some such ensemble and tester admit a real threshold $c$ with $P_{\\mathrm{ord}}(q,g)\\le c<P_{\\mathrm{gen}}(T)$ for every pair $(q,g)$?",
+      "title": "Can indefinite causal order improve classical channel discrimination?"
+    },
+    "zh": {
+      "contribution": "冻结命题询问是否有一个有限经典信道族，使某个经典一般测试器的平均成功率严格超过使用相同次数的所有有序策略。",
+      "credit": "Jessica Bavaresco、Mio Murao 和 Marco Túlio Quintino 在预印本第三版提出判别问题。他们援引 Ämin Baumeler 与 Stefan Wolf 的研究，以及 Mateus Araújo、Adrien Feix、Miguel Navascués 和 Časlav Brukner 的研究，作为经典过程的背景。",
+      "motivation": "原作者询问，在有序策略已经可以根据全部先前输出自适应选择输入时，不定因果顺序能否进一步提高经典信道最小错误判别的成功率。",
+      "statement": "是否存在一个带标签先验的有限经典信道族及正整数次使用次数 $k$，使某个经典一般测试器正确猜中标签的概率严格高于使用同样 $k$ 个槽位的每一种有因果顺序的自适应策略？按先验抽取一次标签，每个槽位都独立使用该标签对应的同一个信道。\n\n设 $X$ 和 $Y$ 分别为公共输入及输出字母表，$I$ 为标签集。对先验 $p=(p_i)_{i\\in I}$ 及信道 $C_i(y\\mid x)$，测试器的平均成功率为\n$$\nP_{\\mathrm{gen}}(T)=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}\\sum_{y\\in Y^k}\nT_i(x,y)\\prod_{t=1}^{k}C_i(y_t\\mid x_t).\n$$\n一个确定性的有序策略为每次使用 $t$ 指定输入规则 $q_t\\colon Y^{t-1}\\to X$，并指定猜测规则 $g\\colon Y^k\\to I$。令 $y_{<t}=(y_1,\\ldots,y_{t-1})$ 表示第 $t$ 次使用前观测到的输出。该策略的平均成功率为\n$$\nP_{\\mathrm{ord}}(q,g)=\\sum_{i\\in I}p_i\\sum_{y\\in Y^k}\n\\mathbf{1}_{\\{g(y)=i\\}}\\prod_{t=1}^{k}C_i(y_t\\mid q_t(y_{<t})).\n$$\n等价地，是否存在这样的信道族、测试器与实数阈值 $c$，使每一对 $(q,g)$ 均满足 $P_{\\mathrm{ord}}(q,g)\\le c<P_{\\mathrm{gen}}(T)$？",
+      "title": "不定因果顺序能否提高经典信道判别的成功率？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052500-7EB2-IndefiniteCausalOrderInClassicalChannelDiscrimination",
+  "review_scope": {
+    "boundary_cases": "The domains allow zero prior weights, singleton alphabets and one use. The first query has an empty history and both strategy classes use the same count.",
+    "correspondence": {
+      "conclusion": "There must be an ensemble and a tester whose success exceeds the maximum ordered success. The finite deterministic maximum can serve as the common real threshold.",
+      "correspondence": "Finite index types encode alphabets, labels and slots. Ordered queries see exactly preceding outputs. Tester validity uses independent slot kernels and success uses repeated copies of the selected kernel.",
+      "definitions": "Sections Two and Three supply the minimum-error task, sequential use with memory, and general tester positivity and product normalization. Their diagonal restriction uses stochastic kernels and nonnegative tester coefficients.",
+      "hypotheses": "Both classes use the same probability-weighted finite family, common nonempty alphabets, and positive number of uses. The label is sampled once and the selected channel is used independently in each slot.",
+      "reviewer": "site-review-urPNr9Y-SYGd327Ofd5IvMpuq_DCgomBHI7L5t_-et4",
+      "scope": "The target is the classical diagonal formulation of the authors’ qualitative question. The conclusion separately asks about sequential improvement for permutation channels.",
+      "source_statement": "Section Seven, page ten, left column, asks whether indefinite causality is useful for classical channel discrimination. The preceding sentence identifies the setting as classical processes."
+    },
+    "dependencies": "Mathlib provides finite index types, finite sums, finite products and real arithmetic. The target states the proposition with one local stochastic kernel definition. The interpretation comes from the cited paper.",
+    "domains": "Finite nonempty domains can be labelled by finite indices. Prior weights, kernel entries, tester coefficients and the common threshold are real numbers.",
+    "nonvacuity": "Fixed input and guess rules populate the ordered strategy class. A tester choosing a fixed input tuple and returning a fixed guess is normalized by the local row sums. The strict gap is a separate demand.",
+    "preparer": "site-publication-5824f4223f060e901faf1a4f4bc1d0a09748b624",
+    "reviewer": "site-review-urPNr9Y-SYGd327Ofd5IvMpuq_DCgomBHI7L5t_-et4",
+    "source_sha256": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117",
+    "target_digest": "dfb1be04cdd3f2054b1074b857b212e26568f738361d8ec6eea486aa1fa7ee59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jessica Bavaresco",
+      "Mio Murao",
+      "Marco Túlio Quintino"
+    ],
+    "locator": "Conclusion, page ten, left column, the two sentences immediately following the question about permutation channels, in version three of the arXiv manuscript.",
+    "path": "README.md",
+    "prior_credit": "Jessica Bavaresco, Mio Murao, and Marco Túlio Quintino posed the channel discrimination question. They cite work by Ämin Baumeler and Stefan Wolf and by Mateus Araújo, Adrien Feix, Miguel Navascués, and Časlav Brukner for the classical process background.",
+    "revision": "5824f4223f060e901faf1a4f4bc1d0a09748b624",
+    "sha256": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117"
+  },
+  "source_digest": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117",
+  "sources": {
+    "README.md": {
+      "sha256": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isChannel := fun (a b : ℕ) (channel : Fin a → Fin b → ℝ) =>\n    (∀ x y, 0 ≤ channel x y) ∧ (∀ x, Finset.univ.sum (channel x) = 1)\n  ∃ (a b m k : ℕ), 0 < a ∧ 0 < b ∧ 0 < m ∧ 0 < k ∧\n    ∃ (prior : Fin m → ℝ) (channels : Fin m → Fin a → Fin b → ℝ)\n      (tester : Fin m → (Fin k → Fin a) → (Fin k → Fin b) → ℝ) (bound : ℝ),\n      (∀ i, 0 ≤ prior i) ∧ Finset.univ.sum prior = 1 ∧\n      (∀ i, isChannel a b (channels i)) ∧\n      (∀ j x y, 0 ≤ tester j x y) ∧\n      (∀ localChannels : Fin k → Fin a → Fin b → ℝ,\n        (∀ t, isChannel a b (localChannels t)) →\n        (Finset.univ.sum fun j =>\n          Finset.univ.sum fun x =>\n            Finset.univ.sum fun y =>\n              tester j x y * (Finset.univ.prod fun t => localChannels t (x t) (y t))) = 1) ∧\n      (∀ (query : (t : Fin k) → (Fin t.val → Fin b) → Fin a)\n        (guess : (Fin k → Fin b) → Fin m),\n        (Finset.univ.sum fun i =>\n          prior i * (Finset.univ.sum fun y =>\n            if guess y = i then\n              Finset.univ.prod fun t =>\n                channels i (query t (fun s => y ⟨s.val, Nat.lt_trans s.isLt t.isLt⟩)) (y t)\n            else 0)) ≤ bound) ∧\n      bound < (Finset.univ.sum fun i =>\n        prior i * (Finset.univ.sum fun x =>\n          Finset.univ.sum fun y =>\n            tester i x y * (Finset.univ.prod fun t => channels i (x t) (y t))))\n",
+    "state": "preparing",
+    "target_digest": "dfb1be04cdd3f2054b1074b857b212e26568f738361d8ec6eea486aa1fa7ee59"
+  },
+  "target_id": "proposition"
+}

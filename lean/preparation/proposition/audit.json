@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive sizes exclude empty domains and a zero-use experiment. Singleton alphabets and a single use remain allowed.",
+      "clause": "finite-experiment",
+      "conclusion": "The existential claim seeks one experiment with a strict advantage. These quantifiers introduce the data whose scores are compared below.",
+      "definitions": "The finite index types represent input symbols, output symbols, labels and slots. Every candidate channel uses the same input and output alphabets.",
+      "dependencies": "The domain declarations use finite index types and real values. The sampled-label semantics follows Section Two of the source.",
+      "hypotheses": "Section Two samples a single label from a known finite ensemble and allows finitely many uses of its channel. Both strategies share the use count.",
+      "nonvacuity": "Positive input and label cardinalities allow constant input and guess rules, so the ordered comparison class contains at least one strategy.",
+      "quantifiers": "Alphabet sizes, label count and use count are existentially quantified positive natural numbers. The prior, channels, tester and real threshold are chosen for that experiment.",
+      "scope_and_credit": "The general finite stochastic scope follows the classical discrimination question in Section Seven, immediately after the permutation question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are allowed. A one-element output type forces its single output probability to be one for every input.",
+      "clause": "stochastic-kernel",
+      "conclusion": "The local predicate supplies the precise stochastic conditions imposed both on the original family and on the local kernels for tester normalization.",
+      "definitions": "Each entry is an output probability conditional on the input. The two row conditions are the diagonal form of positivity and partial trace in equation three.",
+      "dependencies": "The predicate uses real nonnegativity and a finite output sum, following the diagonal of the channel relation in Section Three.",
+      "hypotheses": "All labels share the same input and output types and each fixed input row is a probability distribution on the output type.",
+      "nonvacuity": "A fixed-output deterministic kernel satisfies the row conditions on each nonempty output alphabet, so stochasticity is consistent.",
+      "quantifiers": "Nonnegativity holds for every input and output, and the sum is normalized for each input. The local predicate is applied to every candidate channel.",
+      "scope_and_credit": "The classical specialization permits arbitrary stochastic channels. Deterministic functions and permutations fit within that scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights and identical channels are permitted. For a single label its prior weight equals one.",
+      "clause": "prior-and-ensemble",
+      "conclusion": "The same probability-weighted family enters both score expressions, giving a comparison for one fixed discrimination task.",
+      "definitions": "The prior is a probability mass function on labels. A single sampled index specifies the channel used in every slot.",
+      "dependencies": "The finite normalization and local stochastic predicate implement the ensemble definition in Section Two.",
+      "hypotheses": "The prior sums to one and the local stochasticity predicate applies to every channel, including channels with zero prior mass.",
+      "nonvacuity": "A point mass and a family of fixed-output stochastic channels meet these conditions. The strict advantage requires a further witness.",
+      "quantifiers": "Every label has a nonnegative weight and a stochastic channel. The probability prior and the channel family are chosen before strategy comparison.",
+      "scope_and_credit": "The probability-weighted ensemble is the classical form of the task set out by Bavaresco, Murao, and Quintino.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero tester coefficients are permitted. The guess sum has one term when the label domain has one element.",
+      "clause": "tester-positivity",
+      "conclusion": "The nonnegativity condition captures equation fourteen in the diagonal setting. The following condition normalizes the total tester.",
+      "definitions": "A diagonal tester effect has each real coefficient on the diagonal. Positive semidefiniteness is equivalent to coefficientwise nonnegativity.",
+      "dependencies": "Equation fourteen in Section Three subsection C supplies tester positivity. Its diagonal form uses the order on real numbers.",
+      "hypotheses": "The indices consist of the guess label and complete input and output tuples of the length specified for the experiment.",
+      "nonvacuity": "Selecting a fixed input tuple and making a fixed guess gives a nonnegative tester which can satisfy the normalization.",
+      "quantifiers": "The chosen tester is nonnegative at every guess label and at every pair of complete input and output tuples.",
+      "scope_and_credit": "The definition is the classical diagonal restriction of the original authors’ general tester effects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All deterministic local kernels are included, as are stochastic mixtures. For a single slot the product has one factor.",
+      "clause": "product-normalization",
+      "conclusion": "The sum over guesses and complete input and output tuples must equal one for each tuple of admissible local kernels.",
+      "definitions": "The total tester is the sum of guessed effects. Contraction with a product of local kernels is the diagonal form of equation fifteen.",
+      "dependencies": "Choi diagonals of local channels are stochastic. Conversely a measure and prepare channel realizes any stochastic kernel on the chosen bases.",
+      "hypotheses": "The kernels may vary by slot and all use the common alphabets. Each product is over the entries of those particular slot kernels.",
+      "nonvacuity": "A tester concentrated on one fixed guess and input tuple gives a sum over outputs equal to the product of the local normalized row sums.",
+      "quantifiers": "The condition covers every tuple of local kernels, each selected separately for its slot. Stochasticity holds at every slot of that tuple.",
+      "scope_and_credit": "This is the condition of equation fifteen for the diagonally restricted general testers. The universal tests remain independent across slots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-weight labels contribute zero. A one-slot product reduces to its one channel factor.",
+      "clause": "general-success",
+      "conclusion": "The score above the strict bound is the average general success. It is the diagonal form of equation sixteen for the chosen tester.",
+      "definitions": "The effect indexed by the true label gives the conditional success. Each term contracts that effect with copies of the selected kernel.",
+      "dependencies": "The trace in equation sixteen reduces to a finite sum of products of diagonal entries, with the same prior weights.",
+      "hypotheses": "Conditional on the label, all calls use independent copies of the same stochastic channel, so the factors use the same channel index.",
+      "nonvacuity": "The tester positivity and normalization give a distribution over guesses conditional on every true label, so the score is a probability.",
+      "quantifiers": "For each true label the score sums over all input and output tuples, then averages over labels with the prior fixed for the experiment.",
+      "scope_and_credit": "The source maximizes this score over the admissible tester class. A single tester beating the ordered maximum suffices for the existence claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first query takes an empty history. The final guess receives all outputs observed in the allowed calls.",
+      "clause": "ordered-tree",
+      "conclusion": "Randomized strategies average deterministic tree scores, so including all deterministic trees covers the randomized ordered benchmark.",
+      "definitions": "A slot’s finite prefix index codes its earlier outputs. The zero-based slot index in Lean equals the number of earlier outputs appearing in the one-based notation.",
+      "dependencies": "Section Three subsection B describes sequential operations and memory. Finite stochastic channels give the classical decision tree formulation.",
+      "hypotheses": "Fixing private randomness makes internal memory and past inputs recoverable from past outputs. Slot choices can be simulated chronologically because calls are identical independent uses.",
+      "nonvacuity": "A fixed input and a fixed label give total rules on each admitted history and transcript type, establishing a nonempty strategy class.",
+      "quantifiers": "The benchmark is universal over the deterministic query family and final guess. Each query is a function of the earlier outputs only.",
+      "scope_and_credit": "The tree is the ordered classical benchmark corresponding to the general-versus-sequential comparison at equal use count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first query uses no previous outputs. A zero-probability transition makes that path contribute zero even with a correct guess.",
+      "clause": "ordered-success",
+      "conclusion": "The sum to the left of the weak inequality is the average success of the ordered strategy, and it is bounded for every strategy.",
+      "definitions": "The guess branch retains the product precisely when the guessed and true labels coincide. Every other branch contributes zero.",
+      "dependencies": "Finite products supply path probabilities. Transitivity of index bounds embeds the prefix into the full output tuple.",
+      "hypotheses": "Each call uses the query selected from its output prefix, and the fixed label determines the channel along the entire transcript.",
+      "nonvacuity": "Stochastic rows normalize the path probabilities by successive summation at each stage, which makes the score a probability.",
+      "quantifiers": "The ordered score is evaluated for every query and guess pair. The sums run over the true labels and their complete output transcripts.",
+      "scope_and_credit": "The score is the classical sequential version of the minimum-error objective of Sections Two and Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The best ordered strategy may attain the threshold. A task with ordered success one cannot witness a strict general advantage.",
+      "clause": "strict-advantage",
+      "conclusion": "Every ordered score lies at most at the bound and the general score lies strictly above it, giving the direction of the classical question.",
+      "definitions": "The finite nonempty set of deterministic trees has a maximum. Beating that maximum is equivalent to having a common bound strictly below the general score.",
+      "dependencies": "The equivalence uses a finite maximum and averaging over deterministic decisions. The formal proposition compares real scores directly.",
+      "hypotheses": "The prior, family and use count are shared, and the general tester satisfies the positive and normalized conditions stated earlier.",
+      "nonvacuity": "The same threshold is constrained on both sides. Free choice of the threshold cannot make the claim hold without a strict gap.",
+      "quantifiers": "A common real bound is chosen before the universal quantification over query and guess rules. The general tester and experiment are fixed.",
+      "scope_and_credit": "The source is the separate classical general-tester question in Section Seven. The recorded permutation answer concerns sequential advantage over parallel strategies.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03b1fbf3629d735f6bbc1c42604be551774ee6bca4bcfaaf9699c8bb7156556d",
+  "repository": "lean4human/L4H-20261211-052500-7EB2-IndefiniteCausalOrderInClassicalChannelDiscrimination",
+  "reviewer_operation": "site-review-urPNr9Y-SYGd327Ofd5IvMpuq_DCgomBHI7L5t_-et4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Seven supplies the original classical question. Section Two fixes the minimum-error task with a single sampled label. Section Three supplies stochasticity through the diagonal of equation three, sequential use and memory in subsection B, and tester positivity, separate slot-kernel normalization and repeated-channel success in equations fourteen through sixteen. The frozen manuscript and Lean include finite domains, prior, stochastic rows, tester validity, ordered decision trees and both inequalities of the strict comparison. Finite maxima and averaging account for the threshold and all randomized ordered strategies.",
+  "source_digest": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117",
+  "target_id": "proposition"
+}
