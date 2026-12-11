@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052500-7EB2-IndefiniteCausalOrderInClassicalChannelDiscrimination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite ensemble of classical channels, with a prior on its labels and a finite positive number $k$ of uses, for which a classical general tester attains a strictly higher probability of guessing the label correctly than every causally ordered adaptive strategy using the same $k$ slots? A single label is drawn from the prior, and every slot receives an independent use of the channel with that label.\n\nLet $X$ and $Y$ be the common input and output alphabets and $I$ the label set. For a prior $p=(p_i)_{i\\in I}$ and channels $C_i(y\\mid x)$, the tester's average success is\n$$\nP_{\\mathrm{gen}}(T)=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}\\sum_{y\\in Y^k}\nT_i(x,y)\\prod_{t=1}^{k}C_i(y_t\\mid x_t).\n$$\nA deterministic ordered strategy specifies an input rule $q_t\\colon Y^{t-1}\\to X$ for each $t$ and a guess rule $g\\colon Y^k\\to I$. Write $y_{<t}=(y_1,\\ldots,y_{t-1})$ for the outputs seen before use $t$. Its average success is\n$$\nP_{\\mathrm{ord}}(q,g)=\\sum_{i\\in I}p_i\\sum_{y\\in Y^k}\n\\mathbf{1}_{\\{g(y)=i\\}}\\prod_{t=1}^{k}C_i(y_t\\mid q_t(y_{<t})).\n$$\nEquivalently, do some such ensemble and tester admit a real threshold $c$ with $P_{\\mathrm{ord}}(q,g)\\le c<P_{\\mathrm{gen}}(T)$ for every pair $(q,g)$?",
+          "title": "Can indefinite causal order improve classical channel discrimination?",
+          "value": "The question asks whether classical general processes can increase the success probability even when the ordered strategy may adapt each input to the previous outputs."
+        },
+        "zh": {
+          "statement": "是否存在一个带标签先验的有限经典信道族及正整数次使用次数 $k$，使某个经典一般测试器正确猜中标签的概率严格高于使用同样 $k$ 个槽位的每一种有因果顺序的自适应策略？按先验抽取一次标签，每个槽位都独立使用该标签对应的同一个信道。\n\n设 $X$ 和 $Y$ 分别为公共输入及输出字母表，$I$ 为标签集。对先验 $p=(p_i)_{i\\in I}$ 及信道 $C_i(y\\mid x)$，测试器的平均成功率为\n$$\nP_{\\mathrm{gen}}(T)=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}\\sum_{y\\in Y^k}\nT_i(x,y)\\prod_{t=1}^{k}C_i(y_t\\mid x_t).\n$$\n一个确定性的有序策略为每次使用 $t$ 指定输入规则 $q_t\\colon Y^{t-1}\\to X$，并指定猜测规则 $g\\colon Y^k\\to I$。令 $y_{<t}=(y_1,\\ldots,y_{t-1})$ 表示第 $t$ 次使用前观测到的输出。该策略的平均成功率为\n$$\nP_{\\mathrm{ord}}(q,g)=\\sum_{i\\in I}p_i\\sum_{y\\in Y^k}\n\\mathbf{1}_{\\{g(y)=i\\}}\\prod_{t=1}^{k}C_i(y_t\\mid q_t(y_{<t})).\n$$\n等价地，是否存在这样的信道族、测试器与实数阈值 $c$，使每一对 $(q,g)$ 均满足 $P_{\\mathrm{ord}}(q,g)\\le c<P_{\\mathrm{gen}}(T)$？",
+          "title": "不定因果顺序能否提高经典信道判别的成功率？",
+          "value": "这个问题考察即使有序策略可以根据先前输出自适应地选择每次输入，经典一般过程是否仍能提高判别成功率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jessica Bavaresco",
+          "Mio Murao",
+          "Marco Túlio Quintino"
+        ],
+        "locator": "Conclusion, page ten, left column, the two sentences immediately following the question about permutation channels, in version three of the arXiv manuscript.",
+        "path": "README.md",
+        "prior_credit": "Jessica Bavaresco, Mio Murao, and Marco Túlio Quintino posed the channel discrimination question. They cite work by Ämin Baumeler and Stefan Wolf and by Mateus Araújo, Adrien Feix, Miguel Navascués, and Časlav Brukner for the classical process background.",
+        "revision": "5824f4223f060e901faf1a4f4bc1d0a09748b624",
+        "sha256": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117"
+      },
+      "state": "preparing",
+      "target_digest": "dfb1be04cdd3f2054b1074b857b212e26568f738361d8ec6eea486aa1fa7ee59"
+    }
+  }
 }
