@@ -24,6 +24,30 @@
           "value": "这个问题考察即使有序策略可以根据先前输出自适应地选择每次输入，经典一般过程是否仍能提高判别成功率。"
         }
       },
+      "review": {
+        "boundary_cases": "The domains allow zero prior weights, singleton alphabets and one use. The first query has an empty history and both strategy classes use the same count.",
+        "correspondence": {
+          "conclusion": "There must be an ensemble and a tester whose success exceeds the maximum ordered success. The finite deterministic maximum can serve as the common real threshold.",
+          "correspondence": "Finite index types encode alphabets, labels and slots. Ordered queries see exactly preceding outputs. Tester validity uses independent slot kernels and success uses repeated copies of the selected kernel.",
+          "definitions": "Sections Two and Three supply the minimum-error task, sequential use with memory, and general tester positivity and product normalization. Their diagonal restriction uses stochastic kernels and nonnegative tester coefficients.",
+          "hypotheses": "Both classes use the same probability-weighted finite family, common nonempty alphabets, and positive number of uses. The label is sampled once and the selected channel is used independently in each slot.",
+          "reviewer": "site-review-urPNr9Y-SYGd327Ofd5IvMpuq_DCgomBHI7L5t_-et4",
+          "scope": "The target is the classical diagonal formulation of the authors’ qualitative question. The conclusion separately asks about sequential improvement for permutation channels.",
+          "source_statement": "Section Seven, page ten, left column, asks whether indefinite causality is useful for classical channel discrimination. The preceding sentence identifies the setting as classical processes."
+        },
+        "dependencies": "Mathlib provides finite index types, finite sums, finite products and real arithmetic. The target states the proposition with one local stochastic kernel definition. The interpretation comes from the cited paper.",
+        "domains": "Finite nonempty domains can be labelled by finite indices. Prior weights, kernel entries, tester coefficients and the common threshold are real numbers.",
+        "evidence": {
+          "audit_sha256": "abf1ed4ccbaacc3afd6f47c2bea0efaf703b656e5f4ae03fdfb64eec7f5878b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "03b1fbf3629d735f6bbc1c42604be551774ee6bca4bcfaaf9699c8bb7156556d"
+        },
+        "nonvacuity": "Fixed input and guess rules populate the ordered strategy class. A tester choosing a fixed input tuple and returning a fixed guess is normalized by the local row sums. The strict gap is a separate demand.",
+        "preparer": "site-publication-5824f4223f060e901faf1a4f4bc1d0a09748b624",
+        "reviewer": "site-review-urPNr9Y-SYGd327Ofd5IvMpuq_DCgomBHI7L5t_-et4",
+        "source_sha256": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117",
+        "target_digest": "dfb1be04cdd3f2054b1074b857b212e26568f738361d8ec6eea486aa1fa7ee59"
+      },
       "source": {
         "authors": [
           "Jessica Bavaresco",
@@ -36,7 +60,7 @@
         "revision": "5824f4223f060e901faf1a4f4bc1d0a09748b624",
         "sha256": "f48bdbcb44d34cce41b3cfc5164c9f46bd518fa7046cc59fdcf4f6e3ce02f117"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfb1be04cdd3f2054b1074b857b212e26568f738361d8ec6eea486aa1fa7ee59"
     }
   }
